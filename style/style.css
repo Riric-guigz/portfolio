@@ -1,54 +1,85 @@
-body {
+/* Reset léger */
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fond + police */
+body {
     font-family: Arial, sans-serif;
-    background-color: #0f1024;
+    background-color: #0e1126; /* bleu nuit */
     color: white;
+    line-height: 1.6;
 }
 
-/* header */
-header {
+/* Barre de navigation */
+nav {
+    width: 100%;
+    background-color: #151832;
+    padding: 15px 0;
     text-align: center;
-    padding: 40px 20px;
+    margin-bottom: 30px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 2.2em;
+nav a {
+    color: white;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: bold;
 }
 
-/* sections */
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Contenu centré */
+.container {
+    width: 85%;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* Sections */
 section {
-    width: 80%;
-    max-width: 800px;
-    margin: 20px auto;
-    padding: 20px;
-    background-color: #1b1d3a;
+    background-color: #1b1e3d;
+    padding: 25px;
+    margin-bottom: 25px;
     border-radius: 8px;
 }
 
-/* titres */
-h2 {
-    margin-top: 0;
-    font-size: 1.4em;
+/* Titres */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
 }
 
-/* liens */
+h2 {
+    margin-bottom: 10px;
+}
+
+/* Liens */
 a {
-    color: #b8b8ff;
-    text-decoration: none;
+    color: #bfc3ff;
 }
 
 a:hover {
     text-decoration: underline;
 }
 
-/* images */
+/* Images */
 img {
     display: block;
-    margin: 10px auto;
+    margin: 15px auto;
     border-radius: 6px;
-    border: 1px solid #b8b8ff;
+    border: 1px solid #bfc3ff;
 }
 
-/* listes
+/* Listes */
+ul {
+    margin-left: 20px;
+}
+
+li {
+    margin-bottom: 6px;
+}
