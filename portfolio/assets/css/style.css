@@ -1,0 +1,305 @@
+/* =========================================================================
+   Portfolio — feuille de style unique
+   Palette : papier gris-vert, encre sombre, accent pin
+   ========================================================================= */
+
+:root {
+    --papier:        #e7eae7;
+    --papier-creux:  #dbdfdb;
+    --trait:         #c3c9c4;
+    --encre:         #17211f;
+    --encre-douce:   #5b6663;
+    --accent:        #13605a;
+    --accent-clair:  #e0ece9;
+
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans:  "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --mesure: 62ch;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --papier:       #141a19;
+        --papier-creux: #1c2422;
+        --trait:        #2f3a37;
+        --encre:        #e3e8e5;
+        --encre-douce:  #96a29e;
+        --accent:       #79c4b4;
+        --accent-clair: #1d2b28;
+    }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--papier);
+    color: var(--encre);
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+/* --- Liens ------------------------------------------------------------- */
+a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover { color: var(--encre); }
+
+a:focus-visible,
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Lien d'évitement, visible seulement au clavier */
+.skip {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 2;
+    background: var(--papier);
+    padding: .5rem .75rem;
+    font-family: var(--sans);
+}
+
+/* --- Gabarit général --------------------------------------------------- */
+.page {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+/* --- Colonne d'identité ------------------------------------------------ */
+.rail {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--trait);
+    margin-bottom: 2.5rem;
+}
+
+.rail__nom {
+    margin: 0 0 .75rem;
+    font-size: 1.05rem;
+    letter-spacing: .01em;
+}
+
+.rail__nom a {
+    color: var(--encre);
+    text-decoration: none;
+}
+
+.rail__nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    font-family: var(--sans);
+    font-size: .95rem;
+}
+
+.rail__nav a {
+    display: inline-block;
+    padding: .15rem 0;
+    color: var(--encre-douce);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.rail__nav a:hover { color: var(--encre); }
+
+.rail__nav a[aria-current="page"] {
+    color: var(--encre);
+    border-bottom-color: var(--accent);
+}
+
+.rail__contact {
+    margin: 1rem 0 0;
+    font-family: var(--sans);
+    font-size: .875rem;
+    color: var(--encre-douce);
+}
+
+/* --- Titres ------------------------------------------------------------ */
+.titre-page {
+    font-weight: normal;
+    font-size: clamp(2rem, 5vw, 2.9rem);
+    line-height: 1.15;
+    letter-spacing: -.015em;
+    margin: 0 0 2.5rem;
+    max-width: var(--mesure);
+}
+
+.bloc {
+    margin: 0 0 2.75rem;
+    max-width: var(--mesure);
+}
+
+.bloc h2 {
+    font-family: var(--sans);
+    font-size: .95rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--encre-douce);
+    margin: 0 0 .6rem;
+}
+
+.bloc p { margin: 0 0 1rem; }
+
+.bloc > *:last-child { margin-bottom: 0; }
+
+/* --- Listes ------------------------------------------------------------ */
+.bloc ul {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+.bloc li { margin-bottom: .3rem; }
+
+.liste-competences {
+    list-style: none;
+    padding: 0;
+    columns: 2;
+    column-gap: 2rem;
+}
+
+.liste-competences li {
+    padding-left: .9rem;
+    position: relative;
+    break-inside: avoid;
+}
+
+.liste-competences li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .72em;
+    width: .4rem;
+    height: 1px;
+    background: var(--accent);
+}
+
+.liste-projets {
+    list-style: none;
+    padding: 0;
+}
+
+.liste-projets li {
+    border-top: 1px solid var(--trait);
+    margin: 0;
+}
+
+.liste-projets li:last-child { border-bottom: 1px solid var(--trait); }
+
+.liste-projets a {
+    display: block;
+    padding: .9rem .5rem .9rem 0;
+    color: var(--encre);
+    text-decoration: none;
+}
+
+.liste-projets a:hover {
+    color: var(--accent);
+    padding-left: .5rem;
+    background: var(--accent-clair);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .liste-projets a { transition: padding-left .15s ease, background-color .15s ease; }
+}
+
+/* --- Images ------------------------------------------------------------ */
+.figure {
+    margin: 0;
+    background: var(--papier-creux);
+    padding: 1rem;
+}
+
+.figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* --- Divers ------------------------------------------------------------ */
+.retour {
+    font-family: var(--sans);
+    font-size: .875rem;
+    margin: 0 0 1.5rem;
+}
+
+.pied {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--trait);
+    font-family: var(--sans);
+    font-size: .8125rem;
+    color: var(--encre-douce);
+}
+
+.pied p { margin: 0; }
+
+/* --- Écrans larges : identité à gauche, contenu à droite ---------------- */
+@media (min-width: 60rem) {
+    .page {
+        display: grid;
+        grid-template-columns: 13rem 1fr;
+        column-gap: 4rem;
+        padding: 4rem 2rem 5rem;
+    }
+
+    .rail {
+        grid-column: 1;
+        grid-row: 1;
+        position: sticky;
+        top: 4rem;
+        align-self: start;
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .rail__nom {
+        font-size: 1.35rem;
+        line-height: 1.25;
+        margin-bottom: 1.25rem;
+    }
+
+    .rail__nav ul {
+        display: block;
+    }
+
+    .rail__nav li { margin-bottom: .35rem; }
+
+    .rail__nav a {
+        border-bottom: none;
+        border-left: 2px solid transparent;
+        padding: .1rem 0 .1rem .7rem;
+    }
+
+    .rail__nav a[aria-current="page"] { border-left-color: var(--accent); }
+
+    .rail__contact {
+        margin-top: 2rem;
+        word-break: break-word;
+    }
+
+    .contenu { grid-column: 2; grid-row: 1; }
+
+    .pied {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
